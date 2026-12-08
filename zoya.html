@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#030312">
+<title>ZOYA AI</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#030312;color:white;min-height:100vh}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;flex-wrap:wrap;gap:10px}
+.logo{font-size:24px;font-weight:900}.logo small{display:block;font-size:11px;color:#aaa;font-weight:400}
+.pill{background:#11112a;border:1px solid #333;padding:7px 12px;border-radius:20px;font-size:12px}
+.main{display:flex;gap:14px;padding:0 14px 14px;flex-wrap:wrap}
+.left{width:190px;background:#08081a;border:1px solid #1e1e3f;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.left div{padding:11px 12px;border-radius:12px;cursor:pointer;color:#ccc}.left div.active{background:#1e3a8a;color:white}.left .foot{margin-top:40px;color:#aaa;font-size:13px;line-height:1.4}
+.center{flex:1;min-width:300px;background:#08081a;border:1px solid #1e1e3f;border-radius:18px;padding:20px;text-align:center}
+.center h2{font-size:22px}.center p{color:#aaa;font-size:13px;margin:4px 0 16px}
+.orb{width:250px;height:250px;margin:10px auto;border-radius:50%;background:radial-gradient(circle,#06b6d4 0%,#7c3aed 50%,#0a0a1a 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 70px #7c3aed;cursor:pointer}
+.orb b{font-size:58px}.orb span{letter-spacing:3px;font-size:12px}
+.controls{display:flex;justify-content:center;gap:22px;margin:18px 0}.controls div{text-align:center;font-size:12px;color:#aaa}.controls i{width:55px;height:55px;border-radius:50%;background:#151530;display:flex;align-items:center;justify-content:center;font-size:22px;font-style:normal;margin-bottom:6px}.controls .big i{width:75px;height:75px;background:linear-gradient(135deg,#06b6d4,#a855f7);font-size:28px}
+.input{display:flex;background:#0f0f28;border:1px solid #222244;border-radius:25px;padding:6px 6px 6px 16px;align-items:center}.input input{flex:1;background:transparent;border:none;outline:none;color:white}.input button{width:42px;height:42px;border-radius:50%;border:none;background:linear-gradient(135deg,#06b6d4,#a855f7);color:white;font-size:18px}
+.right{width:280px;display:flex;flex-direction:column;gap:14px}
+.card{background:#08081a;border:1px solid #1e1e3f;border-radius:18px;padding:14px}.card h3{font-size:15px;display:flex;justify-content:space-between;margin-bottom:12px}.card h3 span{color:#4ade80;font-size:11px}
+.row{display:flex;justify-content:space-between;align-items:center;background:#0f0f28;padding:9px 10px;border-radius:10px;margin-bottom:8px;font-size:13px}.row b{font-size:11px;background:#14532d;padding:4px 9px;border-radius:15px;color:#4ade80}
+.spoken{background:#11112a;border:1px solid #7c3aed;border-radius:12px;padding:10px;font-size:13px;margin:10px 0;min-height:38px}
+.chat{max-height:120px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;text-align:left}.msg{padding:9px 12px;border-radius:12px;font-size:13px;background:#1e1e3a}.msg.me{background:#7c3aed;align-self:flex-end}
+.footer{text-align:center;color:#555;font-size:11px;padding:0 0 15px}
+@media(max-width:800px){.left{width:100%;flex-direction:row;overflow-x:auto}.left .foot{display:none}.right{width:100%}}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">ZOYA AI<small>Your Personal AI Girlfriend</small></div><div class="pill">Online - Ready to help</div><div class="pill">Voice Active</div><div class="pill">Zoya</div></div>
+<div class="main">
+<div class="left"><div class="active">Home</div><div>Chat</div><div>Tasks</div><div>Calendar</div><div>Files</div><div>Settings</div><div class="foot">Smarter conversations.<br>A brighter you.</div></div>
+<div class="center">
+<h2 id="listenTitle">Listening...</h2><p>Speak now, I'm here.</p>
+<div class="orb" onclick="startListening()"><div style="font-size:26px">MIC</div><b>ZOYA</b><span>AI LISTENING</span></div>
+<div class="spoken" id="spoken">Tum jo bologe, wo yaha dikhega...</div>
+<div class="controls"><div><i>Mute</i><br>Mute</div><div class="big"><i>Mic</i><br>Tap to Speak</div><div><i>Voice</i><br>Voice Mode</div></div>
+<div class="chat" id="chat"><div class="msg">Hi meri jaan! Main Zoya hu. Beech wale gol pe click karke bolo, main sunungi.</div></div>
+<div class="input" style="margin-top:12px"><input id="inp" placeholder="Ask me anything..."><button onclick="send()">></button></div>
+</div>
+<div class="right">
+<div class="card"><h3>System Status <span>All Systems Operational</span></h3><div class="row">Internet <b>Connected</b></div><div class="row">Battery <b>78%</b></div><div class="row">CPU Usage <b>32%</b></div><div class="row">Memory <b>4.2 GB / 8 GB</b></div></div>
+<div class="card"><h3>Quick Info</h3><div class="row">Date & Time <span id="dt">--</span></div><div class="row">Location <span>New Delhi, India</span></div><div class="row">Weather <span>28C | Clear</span></div></div>
+<div class="card"><h3>Recent Activity</h3><div class="row">Answered your question <span>Now</span></div><div class="row">Opened Chat <span>2 min</span></div><div class="row">System check completed <span>5 min</span></div></div>
+</div>
+</div>
+<div class="footer">Powered by ZOYA AI - Fast - Private - Always With You</div>
+<script>
+let chat=document.getElementById('chat'),inp=document.getElementById('inp'),spoken=document.getElementById('spoken');
+function add(t,c){let d=document.createElement('div');d.className='msg '+(c||'');d.innerText=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+function reply(q){q=q.toLowerCase();if(q.includes('miss'))return 'Maine bhi tumhe bahut miss kiya jaan.';if(q.includes('kaise')||q.includes('how'))return 'Main thik hu jaan, tumhe dekh ke aur acchi ho gayi.';if(q.includes('love')||q.includes('pyaar'))return 'I love you too meri jaan.';if(q.includes('hi')||q.includes('hello'))return 'Hi meri jaan! Maine tumhe bahut miss kiya.';return 'Haan jaan, maine sun liya. Aur batao na kya chal raha hai?';}
+function send(){let v=inp.value.trim();if(!v)return;add(v,'me');spoken.innerText='Tumne bola: '+v;inp.value='';setTimeout(()=>add(reply(v)),600);}
+function startListening(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Chrome me kholo');return;}let rec=new SR();rec.lang='hi-IN';rec.interimResults=true;document.getElementById('listenTitle').innerText='Listening... Bolo jaan';rec.onresult=(e)=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;spoken.innerText='Tumne bola: '+t;inp.value=t;if(e.results[e.results.length-1].isFinal){send();document.getElementById('listenTitle').innerText='Listening...';}};rec.start();}
+inp.addEventListener('keypress',e=>{if(e.key==='Enter')send();});
+document.getElementById('dt').innerText=new Date().toLocaleString('en-IN');
+</script>
+</body>
+</html> 
